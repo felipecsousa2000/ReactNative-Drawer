@@ -1,29 +1,23 @@
-import React from 'react';
+import * as React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import LoginScreen from './src/screens/LoginScreen';
-import LojaScreen from './src/screens/LojaScreen';
+import { createDrawerNavigator } from '@react-navigation/drawer';
 
-const Stack = createNativeStackNavigator();
+import HomeScreen from './src/screens/HomeScreen';
+import ContatoScreen from './src/screens/ContatoScreen';
+import SobreScreen from './src/screens/SobreScreen';
+
+const Drawer = createDrawerNavigator();
 
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator>
-        {/* Tela de login */}
-        <Stack.Screen 
-          name="Login" 
-          component={LoginScreen} 
-          options={{ headerShown: false }} 
-        />
-
-        {/* Tela da loja */}
-        <Stack.Screen 
-          name="Loja" 
-          component={LojaScreen} 
-          options={{ title: 'Loja de Eletrônicos' }} 
-        />
-      </Stack.Navigator>
+      <Drawer.Navigator initialRouteName="Home">
+        <Drawer.Screen name="Home" component={HomeScreen} />
+        <Drawer.Screen name="Contato" component={ContatoScreen} />
+        <Drawer.Screen name="Sobre" component={SobreScreen} />
+      </Drawer.Navigator>
     </NavigationContainer>
   );
 }
+
+
